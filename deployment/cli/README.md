@@ -170,6 +170,9 @@ discovery, the browser selection flow, provisioning and test instructions.
 `--binary` selects the absolute executable used by onboarding; `--wait`
 waits for browser completion and `--json` emits progress events.
 
+If a local MCP server closes its input, tool discovery fails without waiting
+for the response timeout. Restart the server and retry setup.
+
 Enrollment records live in `<withhuman-config>/credentials` with mode 0600.
 `<withhuman-config>` is `WITHHUMAN_CONFIG_DIR` or the operating system user
 configuration directory plus `withhuman`. Adapter credentials, installation
