@@ -59,11 +59,14 @@ type LineWriter struct {
 func NewLineWriter(w io.Writer) *LineWriter { return &LineWriter{w: w} }
 
 // WriteLine writes one frame followed by a newline.
-func (l *LineWriter) WriteLine(line []byte) {
+func (l *LineWriter) WriteLine(line []byte) error {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	_, _ = l.w.Write(line)
-	_, _ = l.w.Write([]byte("\n"))
+	if _, err := l.w.Write(line); err != nil {
+		return err
+	}
+	_, err := l.w.Write([]byte("\n"))
+	return err
 }
 
 // WriteJSON marshals value and writes it as one frame.
@@ -72,8 +75,7 @@ func (l *LineWriter) WriteJSON(value any) error {
 	if err != nil {
 		return err
 	}
-	l.WriteLine(raw)
-	return nil
+	return l.WriteLine(raw)
 }
 
 // Request builds a request frame.
